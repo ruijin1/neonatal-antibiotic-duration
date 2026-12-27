@@ -48,6 +48,7 @@ C_US_L = "#DCE8F6"
 
 
 def save(fig, name):
+    """Save as 8-bit RGB PNG and TIFF at 600 dpi (MDPI recommends RGB, not RGBA)."""
     fig.savefig(os.path.join(OUT, name + ".png"), dpi=600)
     try:
         fig.savefig(os.path.join(OUT, name + ".tiff"), dpi=600,
@@ -55,6 +56,20 @@ def save(fig, name):
     except Exception as exc:  # PIL may be unavailable
         print("tiff failed:", name, exc)
     plt.close(fig)
+    # Convert RGBA (matplotlib default, fully opaque here) to 8-bit RGB in place.
+    try:
+        from PIL import Image
+        for ext, fmt in ((".png", "PNG"), (".tiff", "TIFF")):
+            p = os.path.join(OUT, name + ext)
+            im = Image.open(p)
+            if im.mode == "RGBA":
+                rgb = im.convert("RGB")
+                kw = {"dpi": (600, 600)}
+                if fmt == "TIFF":
+                    kw["compression"] = "tiff_lzw"
+                rgb.save(p, format=fmt, **kw)
+    except Exception as exc:  # PIL optional
+        print("rgb conversion failed:", name, exc)
     print("saved", name)
 
 
