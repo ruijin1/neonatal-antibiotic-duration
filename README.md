@@ -13,6 +13,8 @@ code/sql/      PostgreSQL queries that build the analysis cohorts and run the
 code/python/   01_main_analysis.py  primary + sensitivity analyses, PSM and IPTW
                03_make_figures.py   regenerates Figures 1-4 without any data
 tables/        derived aggregate results reported in Tables 1-6 of the manuscript
+               (table numbers follow the Antibiotics / MDPI version, in which
+               the MIMIC-IV table is Table 5 and the propensity-score table is Table 6)
 figures/       Figures 1-4 (17 cm, 600 dpi, PNG + TIFF) written by 03_make_figures.py
 docs/          data access, running order, and what each script produces
 ```
@@ -67,8 +69,8 @@ Running order and definitions: `docs/DATA_ACCESS_AND_RUNNING.md`.
 | E-value for the 4.63 risk ratio | 8.73 (CI limit 7.58) | same |
 | Strict de-escalation in Chinese cohort | 54/790 (6.8%) | same |
 | CRP <10 mg/L reached; still treated >3 further days | 592/624 (94.9%); 82.1% | `Table3_crp_normalisation.csv` |
-| 1:1 propensity-score matched, >7 days | 55.7% vs 6.6%; RR 8.38 (5.48–12.82) | `Table5_psm_iptw.csv` |
-| MIMIC-IV v1.0 supplementary, >7 days | 608/7,084 (8.6%); median 2.0 days | `Table6_mimic4_supplementary.csv` |
+| 1:1 propensity-score matched, >7 days | 55.7% vs 6.6%; RR 8.38 (5.48–12.82) | `Table6_psm_iptw.csv` |
+| MIMIC-IV v1.0 supplementary, >7 days | 608/7,084 (8.6%); median 2.0 days | `Table5_mimic4_supplementary.csv` |
 
 `Table4_sensitivity.csv` also lists the union-of-intervals sensitivity analysis reported in
 the Results text (culture-negative RR 5.36, 4.64–6.19; culture-positive RR 1.22, 1.03–1.44;

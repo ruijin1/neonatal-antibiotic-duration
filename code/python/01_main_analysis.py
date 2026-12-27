@@ -18,7 +18,7 @@ Expected columns in the analysis datasets
   0/1 for male, lbw, rds, culture_positive, died.
 
 The script prints every number quoted in the manuscript (Table 2, Table 4,
-Table 5 and the Results).  It does not write files except stdout.
+Table 6 and the Results).  It does not write files except stdout.
 
 Requires: pandas, numpy, scipy, statsmodels, scikit-learn
 """
