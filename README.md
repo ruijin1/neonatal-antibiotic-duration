@@ -39,7 +39,7 @@ results to stdout and writes no files.
 
 ## The scripts that need restricted data
 
-`code/sql/01_pic_analysis_dataset.sql` to `07_mimic4_supplementary.sql` read from a local
+`code/sql/01_pic_analysis_dataset.sql` to `08_pic_le3day_subgroup.sql` read from a local
 PostgreSQL instance holding:
 
 - **PIC v1.1** (Paediatric Intensive Care database, Zhejiang University Children's
