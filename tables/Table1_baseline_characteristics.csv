@@ -1,0 +1,11 @@
+﻿variable,chinese_cohort_pic,us_cohort_mimic3,unit
+Cohort size,840,3023,admissions
+Admission age (median),2.9,0.6,days
+Male,57.5,54.6,%
+Positive blood culture,14.4,4.1,%
+Treated with broad-spectrum agent,50.7,10.8,%
+In-hospital mortality,4.4,1.4,%
+Length of stay (median),21.0,8.3,days
+Low birth weight (ICD-10 P07 / ICD-9 765.x),32.5,61.6,%
+Respiratory distress syndrome (ICD-10 P22 / ICD-9 769),9.0,34.0,%
+Necrotising enterocolitis (ICD-10 P77 / ICD-9 777.5),5.5,1.8,%

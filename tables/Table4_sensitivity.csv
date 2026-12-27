@@ -1,0 +1,7 @@
+﻿analysis,chinese_n_median_over7d,us_n_median_over7d
+Primary,356 / 7.9 / 57.6%,2862 / 2.0 / 12.4%
+Excluding in-hospital deaths,343 / 8.0 / 58.3%,2824 / 2.0 / 12.4%
+Admitted at 0-1 day of age,259 / 7.8 / 54.4%,2847 / 2.0 / 12.4%
+Admitted at 2-3 days of age,97 / 8.8 / 66.0%,15 / 2.0 / 13.3%
+Union of prescription intervals (culture-negative),356 / 7.7 / 54.5%,2862 / 2.0 / 10.2%
+Union of prescription intervals (culture-positive),46 / 16.6 / 84.8%,119 / 12.0 / 69.7%

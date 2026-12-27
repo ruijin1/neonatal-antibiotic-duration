@@ -1,0 +1,13 @@
+Derived tables in tables/ and figures in figures/ are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You are free to share and adapt the material for any purpose, provided you
+give appropriate credit, link to the license, and indicate if changes were made.
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The underlying source data (PIC v1.1, MIMIC-III v1.4, MIMIC-IV v1.0) are NOT
+covered by this licence, require credentialed PhysioNet access and a signed
+data-use agreement, and are not redistributed here.
+
+Contact: Rui Jin, 449378708@njmu.edu.cn

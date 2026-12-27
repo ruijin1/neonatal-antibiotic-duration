@@ -1,0 +1,34 @@
+{
+  "title": "Analysis code and derived tables: Culture-negative early-onset sepsis is treated four times longer in a Chinese NICU than in a US cohort (two-database comparison)",
+  "description": "<p>Analysis code (PostgreSQL and Python) and derived aggregate tables for the manuscript <i>Culture-negative early-onset sepsis is treated four times longer in a Chinese NICU than in a US cohort: a two-database comparison</i> (Rui Jin, Yaozhi Qi, Xingyu Zhang, Shouhong Yang, Yang Ren, Yan Gao).</p><p><b>Contents.</b> Seven SQL scripts that build the admission-level analysis cohorts and secondary analyses from the PIC v1.1 (Chinese, 2010-2018) and MIMIC-III v1.4 (US, 2001-2012) databases and the MIMIC-IV v1.0 supplementary cohort; a Python script that reproduces the primary contrast (culture-negative infants admitted at &le;3 days of age: median course 7.9 vs 2.0 days, 57.6% vs 12.4% treated &gt;7 days, risk ratio 4.63, 95% CI 4.06-5.28, E-value 8.73), the cohort x culture interaction (odds ratio 0.18, 0.07-0.46), sensitivity analyses including union of prescription intervals, 1:1 propensity-score matching (matched risk ratio 8.38, 5.48-12.82) and IPTW; a self-contained script that regenerates Figures 1-4; and the derived tables reported in Tables 1-6.</p><p><b>Reproduction.</b> <code>python code/python/03_make_figures.py</code> runs without any restricted data and regenerates the figures. <code>01_main_analysis.py</code> reproduces every estimate from the four CSVs exported by the SQL scripts. Scripts that read PIC, MIMIC-III or MIMIC-IV require credentialed PhysioNet access and a signed data-use agreement and are archived for transparency.</p><p><b>Not included.</b> Individual-level data from PIC (https://physionet.org/content/picdb/1.1.0/), MIMIC-III (https://physionet.org/content/mimiciii/1.4/) and MIMIC-IV (https://physionet.org/content/mimiciv/1.0/) are not redistributed.</p><p><b>Licences.</b> Code MIT; derived tables and figures CC BY 4.0.</p>",
+  "creators": [
+    {"name": "Jin, Rui", "affiliation": "Neonatal Medical Center, Lianyungang Maternal and Child Health Hospital, Lianyungang, China", "orcid": "0009-0001-1803-3420"},
+    {"name": "Qi, Yaozhi", "affiliation": "Department of Quality and Safety Management and Department of Clinical Laboratory, Lianyungang Maternal and Child Health Hospital, Lianyungang, China"},
+    {"name": "Zhang, Xingyu", "affiliation": "Neonatal Medical Center, Lianyungang Maternal and Child Health Hospital, Lianyungang, China"},
+    {"name": "Yang, Shouhong", "affiliation": "Neonatal Medical Center, Lianyungang Maternal and Child Health Hospital, Lianyungang, China"},
+    {"name": "Ren, Yang", "affiliation": "Neonatal Medical Center, Lianyungang Maternal and Child Health Hospital, Lianyungang, China"},
+    {"name": "Gao, Yan", "affiliation": "Neonatal Medical Center, Lianyungang Maternal and Child Health Hospital, Lianyungang, China"}
+  ],
+  "keywords": [
+    "culture-negative sepsis",
+    "early-onset sepsis",
+    "antibiotic duration",
+    "antimicrobial stewardship",
+    "neonatal intensive care",
+    "cross-database comparison",
+    "MIMIC-III",
+    "MIMIC-IV",
+    "PIC database",
+    "reproducibility"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0",
+  "related_identifiers": [
+    {"identifier": "https://physionet.org/content/mimiciii/1.4/", "relation": "references", "resource_type": "dataset", "scheme": "url"},
+    {"identifier": "https://physionet.org/content/mimiciv/1.0/", "relation": "references", "resource_type": "dataset", "scheme": "url"},
+    {"identifier": "https://physionet.org/content/picdb/1.1.0/", "relation": "references", "resource_type": "dataset", "scheme": "url"}
+  ]
+}
