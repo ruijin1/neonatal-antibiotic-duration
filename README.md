@@ -39,7 +39,7 @@ results to stdout and writes no files.
 
 ## The scripts that need restricted data
 
-`code/sql/01_pic_analysis_dataset.sql` to `08_pic_le3day_subgroup.sql` read from a local
+`code/sql/01_pic_analysis_dataset.sql` to `09_pic_loose_deescalation.sql` read from a local
 PostgreSQL instance holding:
 
 - **PIC v1.1** (Paediatric Intensive Care database, Zhejiang University Children's
@@ -68,6 +68,7 @@ Running order and definitions: `docs/DATA_ACCESS_AND_RUNNING.md`.
 | Cohort × culture interaction (logistic, >7 days) | OR 0.18 (0.07–0.46), p = 0.0003 | same |
 | E-value for the 4.63 risk ratio | 8.73 (CI limit 7.58) | same |
 | Strict de-escalation in Chinese cohort | 54/790 (6.8%) | same |
+| Loose de-escalation sensitivity (any lower tier after highest-tier end) | 138/790 (17.5%); median switch 11.8 days | `09_pic_loose_deescalation.sql` |
 | CRP <10 mg/L reached; still treated >3 further days | 592/624 (94.9%); 82.1% | `Table3_crp_normalisation.csv` |
 | 1:1 propensity-score matched, >7 days | 55.7% vs 6.6%; RR 8.38 (5.48–12.82) | `Table6_psm_iptw.csv` |
 | MIMIC-IV v1.0 supplementary, >7 days | 608/7,084 (8.6%); median 2.0 days | `Table5_mimic4_supplementary.csv` |

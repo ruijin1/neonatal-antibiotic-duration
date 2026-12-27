@@ -27,6 +27,7 @@ directory. `COPY (...)` writes a CSV with a header line to stdout.
 | `06_pic_crp.sql` | `pic` | printed result sets | CRP normalisation at <5, <10 and <20 mg/L; time to peak CRP |
 | `07_mimic4_supplementary.sql` | `mimiciv10` | printed result set | MIMIC-IV v1.0 supplementary cohort: NICU admissions, antimicrobial coverage, median duration, >7 days (union of intervals; ~2 min on 17 million prescription rows) |
 | `08_pic_le3day_subgroup.sql` | `pic` | printed result sets | Sensitivity analysis: de-escalation and CRP normalisation restricted to the ≤3-day primary analysis subgroup (same age definition as `01_pic_analysis_dataset.sql`; tier definitions, drug list and CRP itemids identical to `05`/`06`) |
+| `09_pic_loose_deescalation.sql` | `pic` | printed result sets | Sensitivity analysis: loose de-escalation definition (any lower tier started on/after the end of the highest-tier agent, not restricted to tier 2), same drug list, tier definitions and 790-admission denominator as `05`; reports strict vs loose counts, switch timing and post-step-down duration |
 
 Definitions fixed in the SQL:
 
