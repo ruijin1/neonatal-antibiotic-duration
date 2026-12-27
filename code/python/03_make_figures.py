@@ -156,13 +156,13 @@ def figure2():
 
 # ---------- Figure 3: de-escalation ----------
 def figure3():
-    fig = plt.figure(figsize=(W, 2.5))
+    fig = plt.figure(figsize=(W, 3.0))
     ax = fig.add_axes([0.02, 0.02, 0.96, 0.96])
     ax.set_xlim(-4.2, 16.2)
-    ax.set_ylim(0, 10)
+    ax.set_ylim(0, 12.5)
     ax.axis("off")
 
-    y1, y2 = 6.2, 3.2
+    y1, y2 = 6.9, 3.7
     h = 1.5
 
     # de-escalated group
@@ -173,8 +173,9 @@ def figure3():
     ax.text(-0.4, y1 + h / 2, "De-escalated\n(n = 54)", ha="right", va="center", fontsize=7.8,
             fontweight="bold")
     ax.text(8.5, y1 + h / 2, "8.3 d", va="center", fontsize=7.5, fontweight="bold")
-    ax.annotate("switch to\nnarrow-spectrum\n(day 6.7)", xy=(6.7, y1 + h),
-                xytext=(5.4, y1 + h + 2.0), fontsize=6.8, ha="center",
+    ax.annotate("switch to narrow-spectrum\n(day 6.7)", xy=(6.7, y1 + h),
+                xytext=(6.7, y1 + h + 0.75), fontsize=6.6, ha="center", va="bottom",
+                color="#4E8B5F",
                 arrowprops=dict(arrowstyle="-", linewidth=0.5, color="#555555"))
 
     # not de-escalated
@@ -185,15 +186,15 @@ def figure3():
     ax.text(11.9, y2 + h / 2, "11.5 d", va="center", fontsize=7.5, fontweight="bold")
 
     # time axis
-    ax.plot([0, 15], [1.1, 1.1], color="#333333", linewidth=0.6)
+    ax.plot([0, 15], [1.5, 1.5], color="#333333", linewidth=0.6)
     for t in range(0, 15, 2):
-        ax.plot([t, t], [1.1, 1.4], color="#333333", linewidth=0.6)
-        ax.text(t, 0.35, str(t), ha="center", fontsize=7)
-    ax.text(15.4, 0.35, "days", fontsize=7, va="bottom")
+        ax.plot([t, t], [1.5, 1.8], color="#333333", linewidth=0.6)
+        ax.text(t, 0.75, str(t), ha="center", fontsize=7)
+    ax.text(15.4, 0.75, "days", fontsize=7, va="bottom")
 
-    ax.text(0, 9.4, "De-escalation practice in the Chinese cohort (n = 790 treated with tier-3 or "
+    ax.text(0, 11.9, "De-escalation practice in the Chinese cohort (n = 790 treated with tier-3 or "
                     "broader agents)", fontsize=8, fontweight="bold")
-    ax.text(0, 8.0, "Only 6.8% ever moved to a narrower agent; in those, the narrower agent began "
+    ax.text(0, 10.7, "Only 6.8% ever moved to a narrower agent; in those, the narrower agent began "
                     "a median of 0.0 days before cessation", fontsize=6.8, color="#555555")
     save(fig, "Figure3_deescalation")
 
