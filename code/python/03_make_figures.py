@@ -114,8 +114,8 @@ def figure1():
 
 # ---------- Figure 2: course duration by culture status ----------
 def figure2():
-    fig, ax = plt.subplots(figsize=(W, 2.95))
-    fig.subplots_adjust(left=0.29, right=0.97, top=0.84, bottom=0.21)
+    fig, ax = plt.subplots(figsize=(W, 3.15))
+    fig.subplots_adjust(left=0.29, right=0.97, top=0.78, bottom=0.20)
     labels = ["Culture-negative\nPIC", "Culture-negative\nMIMIC-III",
               "Culture-positive\nPIC", "Culture-positive\nMIMIC-III"]
     med = [7.9, 2.0, 22.6, 25.0]
@@ -129,15 +129,21 @@ def figure2():
     ax.barh(y, med, height=0.55, color=fills, edgecolor=cols, linewidth=0.8)
     ax.errorbar(med, y, xerr=err, fmt="none", ecolor="#555555", elinewidth=0.6,
                 capsize=2.5, capthick=0.6)
+    # Place median labels above each error bar so numbers never overlap bars or lines
     for yi, m in zip(y, med):
-        ax.text(m + 1.2, yi, f"{m:.1f}", va="center", fontsize=7.5, fontweight="bold")
+        ax.text(m, yi + 0.36, f"{m:.1f}", ha="center", va="bottom",
+                fontsize=7.5, fontweight="bold",
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.9))
 
     ax.axvline(7, color="#B03A3A", linewidth=0.6, linestyle=(0, (4, 3)))
-    ax.text(7.6, 3.55, "7-day\nthreshold", fontsize=6.8, color="#B03A3A", va="top")
+    ax.text(7.35, 4.05, "7-day\nthreshold", fontsize=6.8, color="#B03A3A",
+            ha="left", va="bottom",
+            bbox=dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.9))
 
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=7.5)
     ax.set_xlim(0, 30)
+    ax.set_ylim(-0.55, 4.55)
     ax.set_xlabel("Antimicrobial course duration (days)", fontsize=8)
     ax.set_title("Median (IQR) course duration, infants admitted at \u22643 days of age",
                  fontsize=8, pad=8)
