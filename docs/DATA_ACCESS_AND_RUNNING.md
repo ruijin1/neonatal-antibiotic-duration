@@ -60,6 +60,15 @@ sensitivity, 1:1 propensity-score matching with caliper 0.2 SD of the logit, and
 `hadm_id` is only unique within a database, so the union-of-intervals merge is done
 separately per cohort.
 
+`code/python/tail_analysis_gt14.py` reproduces the threshold robustness and >14-day
+upper-tail analyses (Supplementary Table S5 in the Early Human Development version) using
+the same four CSVs and the same arguments as `01_main_analysis.py`. It reports the
+threshold gradient (>3/>5/>7/>10/>14/>21/>28 days), the >14-day risk ratio, risk
+difference, E-value and cohort-by-culture interaction, the culture-positive comparison,
+the conditional distribution among courses already exceeding 7 days, sensitivity analyses
+and PSM/IPTW at the >14-day threshold. Zero-event cells use a Haldane-Anscombe 0.5
+correction and are flagged as directional only.
+
 ## Step 3 — figures (Python, no restricted data)
 
 ```bash
@@ -74,5 +83,5 @@ and can be run on any machine with `matplotlib` and `numpy`.
 
 - PostgreSQL 12+ with the three databases loaded (schemas as above).
 - Python 3.9+ with `pandas`, `numpy`, `scipy`, `statsmodels`, `scikit-learn` for
-  `01_main_analysis.py`; `matplotlib`, `numpy` for `03_make_figures.py`; Pillow for TIFF
-  export.
+  `01_main_analysis.py` and `tail_analysis_gt14.py`; `matplotlib`, `numpy` for
+  `03_make_figures.py`; Pillow for TIFF export.

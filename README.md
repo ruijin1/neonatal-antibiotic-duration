@@ -10,11 +10,14 @@ Analysis code, SQL queries and derived tables for the manuscript:
 ```
 code/sql/      PostgreSQL queries that build the analysis cohorts and run the
                Chinese-cohort secondary analyses (de-escalation, CRP, MIMIC-IV)
-code/python/   01_main_analysis.py  primary + sensitivity analyses, PSM and IPTW
-               03_make_figures.py   regenerates Figures 1-4 without any data
+code/python/   01_main_analysis.py     primary + sensitivity analyses, PSM and IPTW
+               03_make_figures.py      regenerates Figures 1-4 without any data
+               tail_analysis_gt14.py   threshold-gradient and >14-day upper-tail analyses
 tables/        derived aggregate results reported in Tables 1-6 of the manuscript
                (table numbers follow the Antibiotics / MDPI version, in which
-               the MIMIC-IV table is Table 5 and the propensity-score table is Table 6)
+               the MIMIC-IV table is Table 5 and the propensity-score table is Table 6);
+               the threshold/upper-tail results correspond to Supplementary Table S5
+               in the Early Human Development / BMC Pediatrics versions
 figures/       Figures 1-4 (17 cm, 600 dpi, PNG + TIFF) written by 03_make_figures.py
 docs/          data access, running order, and what each script produces
 ```
@@ -36,6 +39,24 @@ python code/python/03_make_figures.py
 `code/python/01_main_analysis.py` reproduces every estimate in the paper given the four
 CSVs exported by the SQL scripts (schema in `docs/DATA_ACCESS_AND_RUNNING.md`). It prints
 results to stdout and writes no files.
+
+`code/python/tail_analysis_gt14.py` reproduces the threshold robustness and >14-day
+upper-tail analyses (Supplementary Table S5 in the Early Human Development version) from
+the same four CSVs, plus the cohort-by-culture interaction at longer cut-offs, the
+culture-positive comparison, conditional distribution among courses already exceeding
+7 days, sensitivity analyses, and PSM/IPTW for the >14-day threshold. It prints results
+to stdout and writes no files:
+
+```bash
+python code/python/tail_analysis_gt14.py \
+  --pic  pic_analysis.csv \
+  --m3   mimic3_analysis.csv \
+  --pic-intervals pic_intervals.csv \
+  --m3-intervals  mimic3_intervals.csv
+```
+
+Zero-event cells (e.g. the 2-3 day culture-negative US stratum) use a Haldane-Anscombe
+0.5 correction and are flagged as directional only.
 
 ## The scripts that need restricted data
 
@@ -72,6 +93,7 @@ Running order and definitions: `docs/DATA_ACCESS_AND_RUNNING.md`.
 | CRP <10 mg/L reached; still treated >3 further days | 592/624 (94.9%); 82.1% | `Table3_crp_normalisation.csv` |
 | 1:1 propensity-score matched, >7 days | 55.7% vs 6.6%; RR 8.38 (5.48–12.82) | `Table6_psm_iptw.csv` |
 | MIMIC-IV v1.0 supplementary, >7 days | 608/7,084 (8.6%); median 2.0 days | `Table5_mimic4_supplementary.csv` |
+| Culture-negative, >14 days (upper tail, Table S5) | 28.1% (100/356) vs 7.1% (204/2,862); RR 3.94 (3.19–4.87); E-value 7.35 | `tail_analysis_gt14.py` |
 
 `Table4_sensitivity.csv` also lists the union-of-intervals sensitivity analysis reported in
 the Results text (culture-negative RR 5.36, 4.64–6.19; culture-positive RR 1.22, 1.03–1.44;
